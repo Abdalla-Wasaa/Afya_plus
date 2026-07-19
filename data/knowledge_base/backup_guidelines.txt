@@ -1,0 +1,13 @@
+AfyaPlus Backup Guidelines
+
+1. Patient Records
+   - Digital records are backed up daily at 11 PM.
+   - Weekly full backups are stored offsite.
+
+2. System Recovery
+   - In case of system failure, recovery must begin within 2 hours.
+   - Priority is given to restoring patient records and clinic stock data.
+
+3. Staff Responsibilities
+   - IT staff must verify backup integrity every Monday.
+   - Any failed backup must be reported immediately to the operations manager.
