@@ -153,6 +153,57 @@ Run tests with:
 pytest
 ```
 
+## Example prompts to try
+
+Once `python src/main.py` is running, these exercise every structural
+requirement. Try them in order within a single run to also exercise
+multi-turn memory.
+
+**Grounded RAG (knowledge base) — should answer with a cited source:**
+```
+What are the patient records backup rules?
+How often are clinic stock counts updated?
+How many leave days is each staff member entitled to per year?
+What does the Data Protection Act say about consent for processing personal data?
+```
+
+**Grounded RAG — out-of-scope, should refuse rather than guess:**
+```
+What is the clinic's Wi-Fi password policy?
+```
+
+**PII masking + de-masking (check the printed answer contains your real
+phone/email, never a literal `<<PII_...>>` token):**
+```
+Please confirm you have my contact 0712345678 and jane.doe@example.com on file.
+```
+```
++254 712-345-678 is my number, call me on that.
+```
+
+**Multi-turn memory + de-masking of a recalled token** (ask this right
+after either prompt above, in the same run):
+```
+What contact details did I just give you?
+```
+
+**Clinical math tools:**
+```
+Calculate the medication dose for a 12kg child at 5mg/kg.
+What's the BMI for someone who weighs 68kg and is 1.65m tall?
+```
+
+**Tool input validation (should return a clear error, not a crash):**
+```
+Calculate BMI for weight 70 and height 175.
+Calculate the dose for a -5kg patient at 5mg/kg.
+```
+
+**Dose safety ceiling (should cap and flag instead of returning the raw number):**
+```
+Calculate dose for a 100kg patient at 10mg/kg with a max safe dose of 500mg.
+```
+
 ## Scaling to an API
 
 The system intentionally runs as a script today, but `pipeline.py` and
