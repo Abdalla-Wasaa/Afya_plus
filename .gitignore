@@ -1,0 +1,19 @@
+# --- Secrets ---
+.env
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+
+# --- Vector store (regenerate via `python -m afyaplus_agent.rag.ingest`) ---
+data/chroma_db/
+
+# --- OS / editor ---
+.DS_Store
+.vscode/
